@@ -1,0 +1,736 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNSEEN | Discover Iceland</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --ivory:#F3EEE8;
+ --rose:#DCCBC2;
+ --green:#31534D;
+ --sand:#A98768;
+ --white:#FFFCF8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--rose);
+ color:var(--green);
+ font-family:'DM Sans',sans-serif;
+}
+.page{
+ max-width:1500px;
+ margin:22px auto;
+ background:var(--ivory);
+ overflow:hidden;
+ box-shadow:0 15px 55px #31534D18;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+
+/* HEADER */
+header{
+ height:82px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:var(--ivory);
+ position:relative;
+ z-index:5;
+}
+.logo{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ letter-spacing:5px;
+}
+nav{display:flex;gap:30px}
+nav a{
+ font-size:11px;
+ letter-spacing:1.5px;
+ transition:.3s;
+}
+nav a:hover{color:var(--sand)}
+
+/* HERO */
+.hero{
+ height:650px;
+ position:relative;
+ color:white;
+ background:
+ linear-gradient(180deg,#0003 0%,#0001 40%,#0008 100%),
+ url('https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=2400&q=100')
+ center 48%/cover no-repeat;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+.hero-content{padding:20px}
+.hero .small{
+ letter-spacing:6px;
+ font-size:11px;
+ margin-bottom:18px;
+}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(65px,12vw,150px);
+ font-weight:500;
+ letter-spacing:15px;
+ line-height:1;
+ text-shadow:0 5px 25px #0004;
+}
+.hero .tagline{
+ letter-spacing:5px;
+ font-size:12px;
+ margin-top:23px;
+}
+.hero-button{
+ display:inline-block;
+ margin-top:35px;
+ padding:14px 27px;
+ border:1px solid #ffffffb8;
+ border-radius:30px;
+ font-size:11px;
+ letter-spacing:2px;
+ transition:.3s;
+}
+.hero-button:hover{
+ background:white;
+ color:var(--green);
+}
+.hero-bottom{
+ position:absolute;
+ bottom:28px;
+ left:0;
+ width:100%;
+ display:flex;
+ justify-content:center;
+ gap:35px;
+ flex-wrap:wrap;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+/* COMMON */
+section{padding:95px 8%}
+.eyebrow{
+ font-size:10px;
+ text-transform:uppercase;
+ letter-spacing:4px;
+ color:var(--sand);
+ margin-bottom:17px;
+}
+h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(36px,5vw,57px);
+ font-weight:500;
+ line-height:1.15;
+ margin-bottom:20px;
+}
+.intro{
+ max-width:620px;
+ color:#66736C;
+ font-size:14px;
+ line-height:1.9;
+}
+.section-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:25px;
+ margin-bottom:40px;
+}
+.line{
+ width:75px;
+ height:1px;
+ background:var(--sand);
+ margin:25px 0;
+}
+
+/* INTRO SECTION */
+.introduction{
+ position:relative;
+ background:
+ radial-gradient(ellipse at 90% 10%,#DCCBC255,transparent 40%),
+ var(--ivory);
+}
+.intro-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:55px;
+}
+.intro-image{
+ height:390px;
+ position:relative;
+}
+.intro-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.image-note{
+ position:absolute;
+ bottom:-18px;
+ right:-18px;
+ background:var(--white);
+ padding:20px 25px;
+ font-family:'Playfair Display',serif;
+ font-size:17px;
+ box-shadow:0 8px 25px #31534D15;
+}
+
+/* EXPERIENCE */
+.experiences{
+ background:
+ radial-gradient(ellipse at 5% 90%,#DCCBC255,transparent 35%),
+ var(--white);
+}
+.filters{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:30px;
+}
+.filters button{
+ background:transparent;
+ border:1px solid #B8B1A6;
+ border-radius:30px;
+ padding:10px 19px;
+ color:var(--green);
+ cursor:pointer;
+ font-size:12px;
+ transition:.3s;
+}
+.filters button:hover,.filters button.active{
+ background:var(--green);
+ border-color:var(--green);
+ color:white;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:25px;
+}
+.card{
+ background:var(--ivory);
+ overflow:hidden;
+ transition:transform .35s,box-shadow .35s;
+}
+.card:hover{
+ transform:translateY(-7px);
+ box-shadow:0 15px 35px #31534D18;
+}
+.card-img{height:260px;overflow:hidden}
+.card-img img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:transform .6s;
+}
+.card:hover .card-img img{transform:scale(1.07)}
+.card-info{padding:23px}
+.card-info .number{
+ color:var(--sand);
+ font-size:10px;
+ letter-spacing:2px;
+}
+.card-info h3{
+ font-family:'Playfair Display',serif;
+ font-size:24px;
+ font-weight:500;
+ margin:10px 0;
+}
+.card-info p{
+ font-size:13px;
+ line-height:1.8;
+ color:#66736C;
+}
+.hidden{display:none}
+
+/* FEATURE BANNER */
+.feature{
+ min-height:440px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:white;
+ background:
+ linear-gradient(#142E2A55,#142E2A66),
+ url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=95')
+ center/cover;
+}
+.feature-content{max-width:700px;padding:35px}
+.feature h2{font-size:clamp(40px,6vw,70px)}
+.feature p{font-size:14px;line-height:1.9}
+.feature .eyebrow{color:#E7D7C7}
+
+/* TRAVEL STYLES */
+.styles{
+ background:
+ radial-gradient(ellipse at 90% 15%,#DCCBC266,transparent 38%),
+ var(--ivory);
+}
+.style-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:24px;
+ margin-top:35px;
+}
+.style-card{
+ height:350px;
+ position:relative;
+ overflow:hidden;
+}
+.style-card img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.6s;
+}
+.style-card:hover img{transform:scale(1.06)}
+.style-card:after{
+ content:"";
+ position:absolute;
+ inset:35% 0 0;
+ background:linear-gradient(transparent,#0008);
+}
+.style-text{
+ position:absolute;
+ bottom:25px;
+ left:28px;
+ color:white;
+ z-index:2;
+}
+.style-text h3{
+ font-family:'Playfair Display',serif;
+ font-size:32px;
+ font-weight:500;
+}
+.style-text p{
+ font-size:11px;
+ letter-spacing:2px;
+ margin-top:7px;
+}
+
+/* PLANNER */
+.planner{
+ background:var(--green);
+ color:var(--white);
+ position:relative;
+ overflow:hidden;
+}
+.planner:after{
+ content:"ICELAND";
+ position:absolute;
+ right:-20px;
+ bottom:-55px;
+ font-family:'Playfair Display',serif;
+ font-size:150px;
+ color:#ffffff08;
+ pointer-events:none;
+}
+.planner .intro{color:#E0E7E1}
+.planner-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:55px;
+ align-items:center;
+ position:relative;
+ z-index:1;
+}
+.planner-image{height:430px}
+.planner-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.planner-box{
+ background:var(--ivory);
+ color:var(--green);
+ padding:32px;
+}
+label{
+ display:block;
+ font-size:12px;
+ margin:17px 0 8px;
+}
+select,input,textarea{
+ width:100%;
+ padding:14px;
+ border:1px solid #D8D1C8;
+ background:var(--white);
+ color:var(--green);
+ font:inherit;
+ outline:none;
+}
+select:focus,input:focus,textarea:focus{
+ border-color:var(--sand);
+}
+.action{
+ display:inline-block;
+ background:var(--green);
+ color:white;
+ border:0;
+ padding:14px 25px;
+ cursor:pointer;
+ margin-top:20px;
+ font-size:12px;
+ letter-spacing:1px;
+ transition:.3s;
+}
+.action:hover{background:var(--sand)}
+#planResult{
+ margin-top:20px;
+ line-height:1.9;
+ font-size:13px;
+}
+
+/* STAYS */
+.stays{
+ background:
+ radial-gradient(ellipse at 0% 100%,#DCCBC255,transparent 40%),
+ var(--white);
+}
+
+/* CONTACT */
+.contact{
+ background:var(--ivory);
+}
+.contact-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:60px;
+}
+.contact form{
+ background:var(--white);
+ padding:32px;
+}
+.contact textarea{resize:vertical}
+.contact button{width:100%}
+
+/* FOOTER */
+footer{
+ background:var(--green);
+ color:white;
+ padding:45px 8%;
+ text-align:center;
+}
+footer .logo{font-size:25px}
+footer p{
+ font-size:11px;
+ letter-spacing:2px;
+ margin-top:15px;
+ color:#E1E6E0;
+}
+footer .footer-links{
+ margin-top:23px;
+ display:flex;
+ justify-content:center;
+ gap:25px;
+ font-size:11px;
+}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+ .page{margin:0}
+ header{height:auto;padding:20px 5%;flex-wrap:wrap;gap:17px}
+ nav{gap:13px;flex-wrap:wrap}
+ nav a{font-size:9px}
+ .hero{height:530px}
+ .hero h1{letter-spacing:7px}
+ .hero-bottom{gap:13px;font-size:8px}
+ section{padding:65px 6%}
+ .intro-layout,.planner-layout,.contact-layout{grid-template-columns:1fr}
+ .intro-image{height:300px}
+ .image-note{right:5px}
+ .cards{grid-template-columns:1fr}
+ .style-grid{grid-template-columns:1fr}
+ .style-card{height:270px}
+ .planner-image{height:280px}
+ .section-top{display:block}
+ .planner:after{font-size:75px}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+ <a href="#" class="logo">UNSEEN.</a>
+ <nav>
+  <a href="#discover">DISCOVER</a>
+  <a href="#experiences">EXPERIENCES</a>
+  <a href="#journeys">JOURNEYS</a>
+  <a href="#stays">STAYS</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+ <div class="hero-content">
+  <div class="small">A JOURNEY BEYOND THE ORDINARY</div>
+  <h1>ICELAND</h1>
+  <p class="tagline">WHERE NATURE TELLS ITS STORY</p>
+  <a class="hero-button" href="#discover">EXPLORE THE UNKNOWN ↓</a>
+ </div>
+ <div class="hero-bottom">
+  <span>REYKJAVIK</span>
+  <span>VIK</span>
+  <span>SKÓGAFOSS</span>
+  <span>JÖKULSÁRLÓN</span>
+  <span>AKUREYRI</span>
+ </div>
+</div>
+
+<!-- INTRODUCTION -->
+<section class="introduction" id="discover">
+ <div class="intro-layout">
+  <div>
+   <div class="eyebrow">THE LAND OF FIRE AND ICE</div>
+   <h2>Some places are seen.<br><i>Some are felt.</i></h2>
+   <div class="line"></div>
+   <p class="intro">
+    Imagine standing beneath a sky painted with northern lights.
+    Hear waterfalls echo through untouched valleys.
+    Feel the silence of endless landscapes.
+    Iceland is not just a destination. It is an experience waiting to happen.
+   </p>
+   <a href="#experiences" class="action">DISCOVER ICELAND</a>
+  </div>
+  <div class="intro-image">
+   <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=95" alt="Northern lights">
+   <div class="image-note">A sky full of possibilities.</div>
+  </div>
+ </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="experiences" id="experiences">
+ <div class="section-top">
+  <div>
+   <div class="eyebrow">MAKE EVERY MOMENT COUNT</div>
+   <h2>Discover experiences.</h2>
+   <p class="intro">Every corner of Iceland holds something extraordinary. Find the experience that calls to you.</p>
+  </div>
+ </div>
+
+ <div class="filters">
+  <button class="active" onclick="filterCards('all',this)">All experiences</button>
+  <button onclick="filterCards('nature',this)">Nature</button>
+  <button onclick="filterCards('adventure',this)">Adventure</button>
+  <button onclick="filterCards('winter',this)">Winter</button>
+ </div>
+
+ <div class="cards">
+  <article class="card" data-category="nature">
+   <div class="card-img"><img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=95" alt="Waterfall"></div>
+   <div class="card-info"><span class="number">01 / NATURE</span><h3>Chasing Waterfalls</h3><p>Follow hidden paths to magnificent waterfalls surrounded by nature.</p></div>
+  </article>
+
+  <article class="card" data-category="winter">
+   <div class="card-img"><img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1000&q=95" alt="Northern lights"></div>
+   <div class="card-info"><span class="number">02 / WINTER</span><h3>Northern Lights</h3><p>Watch the night sky dance with unforgettable colours.</p></div>
+  </article>
+
+  <article class="card" data-category="adventure">
+   <div class="card-img"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=95" alt="Mountains"></div>
+   <div class="card-info"><span class="number">03 / ADVENTURE</span><h3>Mountain Trails</h3><p>Discover dramatic peaks and incredible panoramic views.</p></div>
+  </article>
+
+  <article class="card" data-category="nature">
+   <div class="card-img"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=95" alt="Lake landscape"></div>
+   <div class="card-info"><span class="number">04 / NATURE</span><h3>Peaceful Lakes</h3><p>Escape into quiet landscapes where time seems to stand still.</p></div>
+  </article>
+
+  <article class="card" data-category="adventure">
+   <div class="card-img"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=95" alt="Snowy mountain"></div>
+   <div class="card-info"><span class="number">05 / ADVENTURE</span><h3>Glacier Wonders</h3><p>Experience the remarkable beauty of Iceland's icy landscapes.</p></div>
+  </article>
+
+  <article class="card" data-category="winter">
+   <div class="card-img"><img src="https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=1000&q=95" alt="Winter scenery"></div>
+   <div class="card-info"><span class="number">06 / WINTER</span><h3>Winter Escapes</h3><p>Discover a magical world of snow, silence and adventure.</p></div>
+  </article>
+ </div>
+</section>
+
+<!-- FULL WIDTH INSPIRATION -->
+<div class="feature">
+ <div class="feature-content">
+  <div class="eyebrow">NOT JUST A PLACE. A FEELING.</div>
+  <h2>Let the journey change you.</h2>
+  <p>Leave the familiar behind. Find beauty in unexpected places. Take home memories that last a lifetime.</p>
+ </div>
+</div>
+
+<!-- JOURNEY STYLES -->
+<section class="styles" id="journeys">
+ <div class="eyebrow">YOUR KIND OF ADVENTURE</div>
+ <h2>Travel your way.</h2>
+ <p class="intro">Whether you seek adventure or a quiet escape, discover a journey that feels like yours.</p>
+
+ <div class="style-grid">
+  <div class="style-card">
+   <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=95" alt="Wild nature">
+   <div class="style-text"><h3>Into the Wild</h3><p>EXPLORE THE UNTOUCHED</p></div>
+  </div>
+  <div class="style-card">
+   <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=95" alt="Ocean">
+   <div class="style-text"><h3>Coastal Escape</h3><p>FOLLOW THE OCEAN</p></div>
+  </div>
+  <div class="style-card">
+   <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=95" alt="Cabin">
+   <div class="style-text"><h3>Quiet Retreats</h3><p>FIND YOUR PEACE</p></div>
+  </div>
+  <div class="style-card">
+   <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=95" alt="Mountain adventure">
+   <div class="style-text"><h3>Adventure Awaits</h3><p>GO BEYOND LIMITS</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- PLANNER -->
+<section class="planner" id="planner">
+ <div class="planner-layout">
+  <div>
+   <div class="eyebrow">YOUR STORY STARTS HERE</div>
+   <h2>Make Iceland<br>your next adventure.</h2>
+   <p class="intro">Choose your travel style and let us create a sample journey to inspire your next escape.</p>
+   <div class="planner-image" style="margin-top:30px">
+    <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1200&q=95" alt="Iceland scenery">
+   </div>
+  </div>
+
+  <div class="planner-box">
+   <div class="eyebrow">CREATE YOUR ITINERARY</div>
+   <h2 style="font-size:34px">Your journey.</h2>
+
+   <label>How long would you like to explore?</label>
+   <select id="days">
+    <option>3 days</option>
+    <option>5 days</option>
+    <option>7 days</option>
+    <option>10 days</option>
+   </select>
+
+   <label>Choose your travel experience</label>
+   <select id="travel">
+    <option>Nature and waterfalls</option>
+    <option>Adventure and hiking</option>
+    <option>Northern lights</option>
+    <option>Relaxation and stays</option>
+   </select>
+
+   <button class="action" onclick="makePlan()">CREATE MY JOURNEY →</button>
+   <div id="planResult"></div>
+  </div>
+ </div>
+</section>
+
+<!-- STAYS -->
+<section class="stays" id="stays">
+ <div class="eyebrow">REST. RECHARGE. RECONNECT.</div>
+ <h2>Stay somewhere special.</h2>
+ <p class="intro">From cozy cabins to beautiful countryside escapes, find a place that makes your journey even more memorable.</p>
+
+ <div class="cards" style="margin-top:38px">
+  <article class="card">
+   <div class="card-img"><img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=95" alt="Cabin"></div>
+   <div class="card-info"><h3>Hidden Cabins</h3><p>Quiet stays surrounded by the beauty of nature.</p></div>
+  </article>
+  <article class="card">
+   <div class="card-img"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=95" alt="Wooden cottage"></div>
+   <div class="card-info"><h3>Mountain Retreats</h3><p>Wake up to breathtaking views and peaceful mornings.</p></div>
+  </article>
+  <article class="card">
+   <div class="card-img"><img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1000&q=95" alt="Hotel room"></div>
+   <div class="card-info"><h3>Comfort Stays</h3><p>Relax in welcoming spaces after a day of exploration.</p></div>
+  </article>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+ <div class="contact-layout">
+  <div>
+   <div class="eyebrow">LET'S MAKE IT HAPPEN</div>
+   <h2>Your next story<br><i>begins here.</i></h2>
+   <div class="line"></div>
+   <p class="intro">Have a dream destination in mind? Share your travel idea with us and start imagining your Iceland adventure.</p>
+  </div>
+
+  <form onsubmit="sendMessage(event)">
+   <label>Your name</label>
+   <input type="text" placeholder="Enter your name" required>
+
+   <label>Email address</label>
+   <input type="email" placeholder="Enter your email" required>
+
+   <label>What would you love to experience?</label>
+   <textarea rows="5" placeholder="Tell us about your dream journey"></textarea>
+
+   <button class="action" type="submit">SEND YOUR ENQUIRY →</button>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">UNSEEN.</div>
+ <p>DISCOVER BEYOND THE ORDINARY</p>
+ <div class="footer-links">
+  <a href="#discover">Discover</a>
+  <a href="#experiences">Experiences</a>
+  <a href="#journeys">Journeys</a>
+  <a href="#contact">Contact</a>
+ </div>
+ <p style="margin-top:30px;opacity:.65">© 2026 UNSEEN. A TRAVEL DISCOVERY EXPERIENCE.</p>
+</footer>
+
+</div>
+
+<script>
+function filterCards(category,button){
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+
+ document.querySelectorAll('[data-category]').forEach(card=>{
+  card.classList.toggle('hidden',
+   category!=='all' && card.dataset.category!==category);
+ });
+}
+
+function makePlan(){
+ const days=document.getElementById('days').value;
+ const travel=document.getElementById('travel').value;
+
+ const routes={
+  'Nature and waterfalls':'Reykjavik → Seljalandsfoss → Skógafoss → Vik → Diamond Beach',
+  'Adventure and hiking':'Reykjavik → Golden Circle → Landmannalaugar → Skaftafell',
+  'Northern lights':'Reykjavik → Thingvellir → Vik → Northern Lights viewing',
+  'Relaxation and stays':'Blue Lagoon → Reykjavik → Vik → Countryside retreats'
+ };
+
+ document.getElementById('planResult').innerHTML=
+ '<strong>Your '+days+' sample journey</strong><br><br>'+
+ '<b>'+travel+'</b><br><br>'+
+ routes[travel]+
+ '<br><br><small>Sample route for inspiration. Check local weather, road conditions and seasonal access before travelling.</small>';
+}
+
+function sendMessage(event){
+ event.preventDefault();
+ alert('Thank you for your interest! This is a frontend demonstration. The enquiry has not been sent to a server.');
+}
+</script>
+</body>
+</html>
